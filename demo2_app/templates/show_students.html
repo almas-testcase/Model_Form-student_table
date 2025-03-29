@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+ <h2>This is Show_student_page.</h2><br><br>
+
+ <h3 style="text-align:center;text-decoration:underline;color:navy">Students Table is given below:</h3>
+
+<table class="table" border="5" style="width:50%;margin:auto;">
+    <thead>
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Student_name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Remove</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for i in students %}
+      <tr>
+        <th scope="row">{{i.id}}</th>
+        <td>{{i.name}}</td>
+        <td>{{i.email}}</td>
+        <td><a href="{% url 'delete_students' i.id %}" class="btn btn-danger">Delete</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+
+ {% endblock %}

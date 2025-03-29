@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+ <h2>This is Contactpage.</h2>
+ <!--Django Normal Form -->
+ {% load crispy_forms_tags %}
+
+ <form method='POST' style="width:50%; margin:auto">
+  {% csrf_token %}
+  {{form | crispy }}
+
+  <button class='btn btn-primary'>Submit</button>
+
+ </form>
+
+  {% comment %}   <h3>{{form.cleaned_data.name}} </h3>
+    <h3>{{form.cleaned_data.email}}</h3>
+    <h3>{{form.cleaned_data.Age}}</h3>
+    <h3>{{form.cleaned_data.date}}</h3>
+    <h3>{{form.cleaned_data.comment}}</h3> {% endcomment %}
+
+
+ {% endblock %}

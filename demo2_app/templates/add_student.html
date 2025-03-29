@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+ <h2>This is add_student_page.</h2>
+
+ {% load crispy_forms_tags %}
+
+ <form method='POST' style="width:50%; margin:auto">
+  {% csrf_token %}
+  {{form | crispy }}
+
+  <button class='btn btn-primary'>Submit</button>
+
+ </form>
+ <a href="{% url 'show_students' %}">Show all students</a>
+ {% endblock %}

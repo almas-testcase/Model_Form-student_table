@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>This is Homepage</h2>
+
+
+<table class="table" style="width:60%;margin:auto">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Age</th>
+        <th scope="col">Nationality</th>
+        <th scope="col">Profession</th>
+      </tr>
+    </thead>
+    <tbody>
+        {% for i in data %}
+         <tr>
+            <th scope="row">{{i.name}}</th>
+            <td>{{i.age}}</td>
+            <td>{{i.nationality}}</td>
+            <td>{{i.profession}}</td>
+         </tr>
+        {% endfor %}
+    </tbody>
+  </table>
+
+  <img src="{% static './images/Tiger.jpg' %}" width="300px"  alt="Tiger-img">
+  <img src="{% static './images/Women.avif' %}" width="355px" alt="Women-img">
+  
+
+
+ {% endblock %}
+   

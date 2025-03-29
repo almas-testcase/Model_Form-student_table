@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+ <h2>This is Aboutpage.</h2>
+  <!--data access from frontend to backend -->
+  <form method='POST' style="width:40%;margin:auto;">
+      {% csrf_token %} 
+    <div class="mb-3">
+      <label for="exampleInputName" class="form-label">Name</label>
+      <input type="name" class="form-control" id="exampleInputName" aria-describedby="nameHelp" name='name'>
+    </div>
+    <div class="mb-3">
+      <label for="exampleInputPassword1" class="form-label">Password</label>
+      <input type="password" class="form-control" id="exampleInputPassword1" name='password'>
+    </div>
+   
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+
+   {{name}}
+   {{pass}}
+ {% endblock %}
